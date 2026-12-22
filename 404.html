@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting | Himanshu Yadav Portfolio</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var targetBase = "https://h92yad.github.io/himanshu-yadav-digital-marketing";
+      var rawPath = window.location.pathname || "/";
+      try {
+        rawPath = decodeURIComponent(rawPath);
+      } catch (e) {}
+
+      var cleaned = rawPath
+        .replace(/\/+/g, "/")
+        .replace(/[\s.,;:!?)\]]+$/, "")
+        .replace(/\/+$/, "");
+      var lower = cleaned.toLowerCase();
+
+      var repoSlug = "/himanshu-yadav-digital-marketing";
+      if (lower === repoSlug || lower.indexOf(repoSlug + "/") === 0) {
+        var sub = lower.slice(repoSlug.length);
+        var map = {
+          "": "/",
+          "/": "/",
+          "/index": "/",
+          "/index.html": "/",
+          "/about": "/about.html",
+          "/about.html": "/about.html",
+          "/services": "/services.html",
+          "/services.html": "/services.html",
+          "/capabilities": "/services.html",
+          "/contact": "/contact.html",
+          "/contact.html": "/contact.html",
+          "/case-studies": "/case-studies.html",
+          "/case-studies.html": "/case-studies.html",
+          "/resume": "/assets/Himanshu_Yadav_Resume.pdf"
+        };
+        var dest = Object.prototype.hasOwnProperty.call(map, sub) ? map[sub] : (sub || "/");
+        window.location.replace(targetBase + dest + window.location.search + window.location.hash);
+        return;
+      }
+
+      var shortcuts = {
+        "": "/",
+        "/": "/",
+        "/portfolio": "/",
+        "/about": "/about.html",
+        "/services": "/services.html",
+        "/capabilities": "/services.html",
+        "/contact": "/contact.html",
+        "/case-studies": "/case-studies.html",
+        "/resume": "/assets/Himanshu_Yadav_Resume.pdf"
+      };
+      if (Object.prototype.hasOwnProperty.call(shortcuts, lower)) {
+        window.location.replace(targetBase + shortcuts[lower] + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+</head>
+<body style="font-family: system-ui, -apple-system, sans-serif; display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; background: #f8fafc; color: #0f172a;">
+  <div style="text-align: center; padding: 2rem; max-width: 520px;">
+    <h1 style="margin-bottom: 0.75rem;">Page Not Found</h1>
+    <p style="color: #475569; margin-bottom: 1.5rem;">Looking for Himanshu Yadav's Performance Marketing Portfolio?</p>
+    <a href="https://h92yad.github.io/himanshu-yadav-digital-marketing/" style="display: inline-block; background: #2563eb; color: #fff; text-decoration: none; padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600;">Visit Portfolio Homepage &rarr;</a>
+  </div>
+</body>
+</html>
