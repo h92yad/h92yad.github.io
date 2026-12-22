@@ -19,28 +19,35 @@
         .replace(/\/+$/, "");
       var lower = cleaned.toLowerCase();
 
-      var repoSlug = "/himanshu-yadav-digital-marketing";
-      if (lower === repoSlug || lower.indexOf(repoSlug + "/") === 0) {
-        var sub = lower.slice(repoSlug.length);
-        var map = {
-          "": "/",
-          "/": "/",
-          "/index": "/",
-          "/index.html": "/",
-          "/about": "/about.html",
-          "/about.html": "/about.html",
-          "/services": "/services.html",
-          "/services.html": "/services.html",
-          "/capabilities": "/services.html",
-          "/contact": "/contact.html",
-          "/contact.html": "/contact.html",
-          "/case-studies": "/case-studies.html",
-          "/case-studies.html": "/case-studies.html",
-          "/resume": "/assets/Himanshu_Yadav_Resume.pdf"
-        };
-        var dest = Object.prototype.hasOwnProperty.call(map, sub) ? map[sub] : (sub || "/");
-        window.location.replace(targetBase + dest + window.location.search + window.location.hash);
-        return;
+      var repoSlugs = [
+        "/himanshu-yadav-digital-marketing",
+        "/himanshu-yadav-digitalmarketing",
+        "/himanshu-yadav-"
+      ];
+      for (var i = 0; i < repoSlugs.length; i++) {
+        var slug = repoSlugs[i];
+        if (lower === slug || lower.indexOf(slug + "/") === 0) {
+          var sub = lower.slice(slug.length);
+          var map = {
+            "": "/",
+            "/": "/",
+            "/index": "/",
+            "/index.html": "/",
+            "/about": "/about.html",
+            "/about.html": "/about.html",
+            "/services": "/services.html",
+            "/services.html": "/services.html",
+            "/capabilities": "/services.html",
+            "/contact": "/contact.html",
+            "/contact.html": "/contact.html",
+            "/case-studies": "/case-studies.html",
+            "/case-studies.html": "/case-studies.html",
+            "/resume": "/assets/Himanshu_Yadav_Resume.pdf"
+          };
+          var dest = Object.prototype.hasOwnProperty.call(map, sub) ? map[sub] : (sub || "/");
+          window.location.replace(targetBase + dest + window.location.search + window.location.hash);
+          return;
+        }
       }
 
       var shortcuts = {
